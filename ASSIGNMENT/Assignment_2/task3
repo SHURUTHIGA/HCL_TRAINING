@@ -1,0 +1,39 @@
+Text-Block-Based Report and Use a Switch Expression to Map Marks to Grades
+
+public class StudentReport {
+
+    public static void main(String[] args) {
+
+        String studentName = "Arun";
+        int marks = 85;
+
+        
+        String grade = switch (marks / 10) {
+            case 10, 9 -> "A";
+            case 8 -> "B";
+            case 7 -> "C";
+            case 6 -> "D";
+            case 5, 4 -> "E";
+            default -> "F";
+        };
+
+        
+        String report = """
+                ==========================
+                    STUDENT REPORT
+                ==========================
+                Student Name : %s
+                Marks        : %d
+                Grade        : %s
+                Result       : %s
+                ==========================
+                """.formatted(
+                    studentName,
+                    marks,
+                    grade,
+                    marks >= 40 ? "PASS" : "FAIL"
+                );
+
+        System.out.println(report);
+    }
+}
