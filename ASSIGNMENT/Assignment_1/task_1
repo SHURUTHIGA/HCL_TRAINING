@@ -1,0 +1,53 @@
+
+import java.util.*;
+import java.util.function.*;
+
+class Student {
+    int studentId;
+    String name;
+    int marks;
+
+    Student(int studentId, String name, int marks) {
+        this.studentId = studentId;
+        this.name = name;
+        this.marks = marks;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Creating a collection of students
+        List<Student> students = Arrays.asList(
+            new Student(101, "Arun", 85),
+            new Student(102, "Rahul", 45),
+            new Student(103, "Anu", 75),
+            new Student(104, "Meera", 90),
+            new Student(105, "John", 35),
+            new Student(106, "Priya", 60),
+            new Student(107, "Kiran", 40),
+            new Student(108, "Neha", 80),
+            new Student(109, "Vishnu", 55),
+            new Student(110, "Divya", 95)
+        );
+
+        // Predicate: Filter students with marks >= 50
+        Predicate<Student> passed = s -> s.marks >= 50;
+
+        // Function: Convert student details into a String
+        Function<Student, String> display = s ->
+            "ID: " + s.studentId +
+            ", Name: " + s.name +
+            ", Marks: " + s.marks;
+
+        // Consumer: Print student details
+        Consumer<String> print = s -> System.out.println(s);
+
+        System.out.println("Students who scored 50 or above:");
+
+        students.stream()
+                .filter(passed)
+                .map(display)
+                .forEach(print);
+    }
+}
