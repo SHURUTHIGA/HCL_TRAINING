@@ -17,7 +17,7 @@ class Student {
 public class Main {
     public static void main(String[] args) {
 
-        // Creating a collection of students
+        
         List<Student> students = Arrays.asList(
             new Student(101, "Arun", 85),
             new Student(102, "Rahul", 45),
@@ -31,16 +31,16 @@ public class Main {
             new Student(110, "Divya", 95)
         );
 
-        // Predicate: Filter students with marks >= 50
+        
         Predicate<Student> passed = s -> s.marks >= 50;
 
-        // Function: Convert student details into a String
+        
         Function<Student, String> display = s ->
             "ID: " + s.studentId +
             ", Name: " + s.name +
             ", Marks: " + s.marks;
 
-        // Consumer: Print student details
+        
         Consumer<String> print = s -> System.out.println(s);
 
         System.out.println("Students who scored 50 or above:");
