@@ -1,0 +1,33 @@
+                Stream Pipeline to Calculate Passed Students, Highest Mark, and Average Mark
+
+import java.util.*;
+import java.util.stream.*;
+
+public class StudentMarks {
+    public static void main(String[] args) {
+
+        List<Integer> marks = Arrays.asList(
+            85, 45, 90, 35, 70, 60, 95
+        );
+
+        
+        long passed = marks.stream()
+                .filter(m -> m >= 40)
+                .count();
+
+        
+        int highest = marks.stream()
+                .max(Integer::compareTo)
+                .orElse(0);
+
+        
+        double average = marks.stream()
+                .mapToInt(Integer::intValue)
+                .average()
+                .orElse(0.0);
+
+        System.out.println("Passed Students: " + passed);
+        System.out.println("Highest Mark: " + highest);
+        System.out.println("Average Mark: " + average);
+    }
+}
