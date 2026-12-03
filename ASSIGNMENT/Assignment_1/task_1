@@ -1,3 +1,8 @@
+1. Create a Student class or record with student ID, name, and marks. Store at least ten students in a collection.
+
+2. Use Predicate to filter students who scored 50 or above. Use Function to convert each student into a display string and
+Consumer to print the result.
+
 
 import java.util.*;
 import java.util.function.*;
