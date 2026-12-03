@@ -1,0 +1,134 @@
+Price Aggregator: fetch prices from 3 simulated slow suppliers (sleep 1–2 s) sequentially, then with ExecutorService + Callable, then with CompletableFuture.allOf;
+handle one supplier failing with exceptionally; compare timings.
+
+
+import java.util.*;
+import java.util.concurrent.*;
+
+public class PriceAggregator {
+
+    static Random random = new Random();
+
+    static double getPrice(String supplier) {
+        try {
+            int delay = 1000 + random.nextInt(1001);
+            Thread.sleep(delay);
+
+            if (supplier.equals("Supplier2")) {
+                throw new RuntimeException("Supplier unavailable");
+            }
+
+            if (supplier.equals("Supplier1")) {
+                return 49999;
+            } else if (supplier.equals("Supplier2")) {
+                return 48999;
+            } else {
+                return 50500;
+            }
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    static void sequential() {
+
+        System.out.println("Sequential Execution");
+
+        long start = System.currentTimeMillis();
+
+        String[] suppliers = {"Supplier1", "Supplier2", "Supplier3"};
+
+        for (String supplier : suppliers) {
+            try {
+                double price = getPrice(supplier);
+                System.out.println(supplier + " : ₹" + price);
+            } catch (Exception e) {
+                System.out.println(supplier + " : Failed");
+            }
+        }
+
+        long end = System.currentTimeMillis();
+        System.out.println("Time : " + (end - start) + " ms");
+    }
+
+    static void executorExample() throws Exception {
+
+        System.out.println("\nExecutorService + Callable");
+
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        long start = System.currentTimeMillis();
+
+        Callable<String> task1 = () -> "Supplier1 : ₹" + getPrice("Supplier1");
+        Callable<String> task2 = () -> "Supplier2 : ₹" + getPrice("Supplier2");
+        Callable<String> task3 = () -> "Supplier3 : ₹" + getPrice("Supplier3");
+
+        Future<String> f1 = executor.submit(task1);
+        Future<String> f2 = executor.submit(task2);
+        Future<String> f3 = executor.submit(task3);
+
+        try {
+            System.out.println(f1.get());
+        } catch (Exception e) {
+            System.out.println("Supplier1 : Failed");
+        }
+
+        try {
+            System.out.println(f2.get());
+        } catch (Exception e) {
+            System.out.println("Supplier2 : Failed");
+        }
+
+        try {
+            System.out.println(f3.get());
+        } catch (Exception e) {
+            System.out.println("Supplier3 : Failed");
+        }
+
+        long end = System.currentTimeMillis();
+
+        executor.shutdown();
+
+        System.out.println("Time : " + (end - start) + " ms");
+    }
+
+    static void completableFutureExample() {
+
+        System.out.println("\nCompletableFuture.allOf()");
+
+        long start = System.currentTimeMillis();
+
+        CompletableFuture<Double> s1 =
+                CompletableFuture.supplyAsync(() -> getPrice("Supplier1"));
+
+        CompletableFuture<Double> s2 =
+                CompletableFuture.supplyAsync(() -> getPrice("Supplier2"))
+                        .exceptionally(ex -> {
+                            System.out.println("Supplier2 Failed");
+                            return -1.0;
+                        });
+
+        CompletableFuture<Double> s3 =
+                CompletableFuture.supplyAsync(() -> getPrice("Supplier3"));
+
+        CompletableFuture.allOf(s1, s2, s3).join();
+
+        System.out.println("Supplier1 : ₹" + s1.join());
+        System.out.println("Supplier2 : ₹" + s2.join());
+        System.out.println("Supplier3 : ₹" + s3.join());
+
+        long end = System.currentTimeMillis();
+
+        System.out.println("Time : " + (end - start) + " ms");
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        sequential();
+
+        executorExample();
+
+        completableFutureExample();
+    }
+}
