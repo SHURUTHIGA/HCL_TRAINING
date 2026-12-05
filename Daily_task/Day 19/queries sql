@@ -90,7 +90,7 @@ WHERE emp_id = 101;
 -- If the new salary is not correct, execute instead:
 -- ROLLBACK;
 
--- Optional safe DELETE practice (separate transaction):
+--Optional safe DELETE practice (separate transaction):
 -- START TRANSACTION;
 -- SELECT * FROM employees WHERE emp_id = 130 FOR UPDATE;
 -- DELETE FROM employees WHERE emp_id = 130;
