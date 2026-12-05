@@ -1,5 +1,4 @@
--- schema.sql
--- Create the company database and its tables.
+
 
 CREATE DATABASE IF NOT EXISTS company_db;
 USE company_db;
