@@ -46,6 +46,6 @@ VALUES
 (129,'Vivek',29,59000,5,'2020-04-16'),
 (130,'Albin',24,31000,3,'2023-09-07');
 
--- Verify the seed data.
+
 SELECT COUNT(*) AS employee_count FROM employees;
 SELECT COUNT(*) AS department_count FROM departments;
