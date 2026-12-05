@@ -1,7 +1,7 @@
--- seed.sql
+
 USE company_db;
 
--- Clear child rows before parent rows so the script can be rerun safely.
+
 DELETE FROM employees;
 DELETE FROM departments;
 
