@@ -1,0 +1,109 @@
+CREATE DATABASE StudentDB;
+USE StudentDB;
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50),
+    department VARCHAR(30),
+    age INT
+);
+
+CREATE TABLE Course (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50),
+    credits INT
+);
+
+CREATE TABLE Enrollment (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    marks INT,
+    FOREIGN KEY(student_id) REFERENCES Student(student_id),
+    FOREIGN KEY(course_id) REFERENCES Course(course_id)
+);
+
+INSERT INTO Student VALUES
+(101,'Arun','CSE',20),
+(102,'Priya','IT',21),
+(103,'Rahul','ECE',20),
+(104,'Divya','EEE',22),
+(105,'Karthik','CSE',21),
+(106,'Sneha','IT',20),
+(107,'Ajay','MECH',22),
+(108,'Anitha','CSE',20),
+(109,'Ravi','ECE',21),
+(110,'Meena','IT',20);
+
+INSERT INTO Course VALUES
+(1,'Java',4),
+(2,'DBMS',3),
+(3,'Python',4),
+(4,'Operating Systems',3),
+(5,'AI',4);
+
+INSERT INTO Enrollment VALUES
+(1,101,1,85),
+(2,102,2,90),
+(3,103,3,75),
+(4,104,4,88),
+(5,105,5,92),
+(6,106,1,80),
+(7,107,2,78),
+(8,108,3,95),
+(9,109,4,82),
+(10,110,5,91);
+
+SELECT * FROM Student
+WHERE department='CSE';
+
+SELECT * FROM Student
+WHERE department IN ('CSE','IT');
+
+SELECT * FROM Enrollment
+WHERE marks BETWEEN 80 AND 90;
+
+SELECT * FROM Student
+WHERE student_name LIKE 'A%';
+
+SELECT student_name,
+course_name,
+marks
+FROM Student
+INNER JOIN Enrollment
+ON Student.student_id=Enrollment.student_id
+INNER JOIN Course
+ON Course.course_id=Enrollment.course_id;
+
+SELECT student_name,
+course_name
+FROM Student
+LEFT JOIN Enrollment
+ON Student.student_id=Enrollment.student_id
+LEFT JOIN Course
+ON Course.course_id=Enrollment.course_id;
+
+SELECT
+Course.course_name,
+COUNT(Student.student_id) AS TotalStudents,
+AVG(Enrollment.marks) AS AverageMarks
+FROM Course
+INNER JOIN Enrollment
+ON Course.course_id=Enrollment.course_id
+INNER JOIN Student
+ON Student.student_id=Enrollment.student_id
+GROUP BY Course.course_name
+HAVING AVG(Enrollment.marks)>80;
+
+
+INSERT INTO Student
+VALUES(111,'John','CSE',20);
+
+SELECT * FROM Student;
+ROLLBACK;
+SELECT * FROM Student;
+
+INSERT INTO Student
+VALUES(111,'John','CSE',20);
+COMMIT;
+SELECT * FROM Student;
