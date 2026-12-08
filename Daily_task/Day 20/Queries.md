@@ -1,11 +1,11 @@
-1. Customers with No Orders (LEFT JOIN + IS NULL)
+1. Customers with No Orders (LEFT JOIN + IS NULL)<br>
 SELECT c.CustomerID, c.CustomerName
 FROM Customers c
 LEFT JOIN Orders o
 ON c.CustomerID = o.CustomerID
 WHERE o.OrderID IS NULL;
 
-2. Revenue per Category
+2. Revenue per Category<br>
 SELECT c.CategoryName,
        SUM(od.Quantity * od.UnitPrice) AS TotalRevenue
 FROM Categories c
@@ -15,7 +15,7 @@ JOIN OrderDetails od
 ON p.ProductID = od.ProductID
 GROUP BY c.CategoryName;
 
-3. Categories with Average Order Value Greater than 1000 (HAVING)
+3. Categories with Average Order Value Greater than 1000 (HAVING)<br>
 SELECT c.CategoryName,
        AVG(od.Quantity * od.UnitPrice) AS AvgOrderValue
 FROM Categories c
@@ -26,14 +26,14 @@ ON p.ProductID = od.ProductID
 GROUP BY c.CategoryName
 HAVING AVG(od.Quantity * od.UnitPrice) > 1000;
 
-4. Employee–Manager Pairs (Self Join)
+4. Employee–Manager Pairs (Self Join)<br>
 SELECT e.EmployeeName AS Employee,
        m.EmployeeName AS Manager
 FROM Employees e
 LEFT JOIN Employees m
 ON e.ManagerID = m.EmployeeID;
 
-5. Full List of Products and Suppliers (UNION)
+5. Full List of Products and Suppliers (UNION)<br>
 SELECT ProductName AS Name, 'Product' AS Type
 FROM Products
 
