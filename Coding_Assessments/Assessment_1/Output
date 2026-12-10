@@ -1,0 +1,52 @@
+===== ALL STUDENTS =====
+
+ID=101, Name=Arun, Dept=CSE, Sem=5, Marks=(80.0,85.0,90.0), Total=255.0, Average=85.00
+ID=102, Name=Priya, Dept=IT, Sem=5, Marks=(75.0,78.0,82.0), Total=235.0, Average=78.33
+...
+
+===== STUDENTS ABOVE 75% =====
+
+Arun
+Priya
+Divya
+Nisha
+Sneha
+Ajay
+Meena
+
+Overall Average = 78.63
+
+Topper :
+ID=104, Name=Divya, Dept=CSE, Sem=5, Marks=(92.0,94.0,96.0), Total=282.0, Average=94.00
+
+===== GROUP BY DEPARTMENT =====
+
+CSE
+...
+IT
+...
+ECE
+...
+EEE
+...
+
+===== SORTED BY TOTAL MARKS =====
+
+Divya
+Ajay
+Nisha
+Arun
+...
+
+===== OPTIONAL EXAMPLE =====
+
+Student Record Not Found
+
+===== DEPARTMENT PERFORMANCE REPORT =====
+
+CSE -> Students : 4, Average : 79.58
+IT -> Students : 2, Average : 81.17
+ECE -> Students : 2, Average : 74.33
+EEE -> Students : 2, Average : 81.00
+
+Performance Report Generated Successfully.
