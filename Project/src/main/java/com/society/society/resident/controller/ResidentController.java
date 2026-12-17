@@ -5,7 +5,10 @@ import com.society.society.resident.dto.ResidentRequest;
 import com.society.society.resident.dto.ResidentResponse;
 import com.society.society.resident.service.ResidentService;
 import jakarta.validation.Valid;
-import java.util.List;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -28,9 +31,10 @@ public class ResidentController {
 	}
 
 	@GetMapping
-	public ResponseEntity<ApiResponse<List<ResidentResponse>>> getAllResidents() {
+	public ResponseEntity<ApiResponse<Page<ResidentResponse>>> getAllResidents(
+			@ParameterObject @PageableDefault(size = 10, sort = "id") Pageable pageable) {
 		return ResponseEntity.ok(new ApiResponse<>(true, "Residents retrieved successfully",
-				residentService.findAll()));
+				residentService.findAll(pageable)));
 	}
 
 	@GetMapping("/{id}")

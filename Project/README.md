@@ -53,6 +53,8 @@ Open `http://localhost:8080/swagger-ui.html` while the application is running to
 
 Most resources support listing, retrieving by ID, creating, updating, and deleting records. Some have additional routes, such as `GET /billing/pending` and `GET /notices/active`. Request and response fields are defined in the corresponding DTO classes. A Postman collection is provided at `postman/Apartment-Society-Management.postman_collection.json`.
 
+The residents list endpoint supports pagination. For example, `GET /residents?page=0&size=5` returns the first five residents along with page metadata. Page numbering starts at `0`; the default page size is `10`. These query parameters are available in Swagger UI.
+
 ## Tests
 
 Run the test suite with:
