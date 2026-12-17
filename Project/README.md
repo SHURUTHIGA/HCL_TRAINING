@@ -33,6 +33,10 @@ To run with the in-memory H2 database instead:
 
 The API starts at `http://localhost:8080`. The SQL schema is in `src/main/resources/schema.sql`; additional migration scripts are in `database/`.
 
+## Swagger UI
+
+Open `http://localhost:8080/swagger-ui.html` while the application is running to explore and try the REST API endpoints. The OpenAPI specification is available at `http://localhost:8080/v3/api-docs`.
+
 ## API resources
 
 | Resource | Base path |
