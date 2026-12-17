@@ -1,0 +1,1319 @@
+{
+  "info": {
+    "_postman_id": "c44c7bd7-5e92-48be-a79c-1d9e71b98929",
+    "name": "Apartment Society Management",
+    "description": "Amenity, flat, and resident API requests. Start the Spring Boot application and configure MySQL credentials before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "amenityId",
+      "value": "1"
+    },
+    {
+      "key": "flatId",
+      "value": "1"
+    },
+    {
+      "key": "residentId",
+      "value": "1"
+    },
+    {
+      "key": "bookingId",
+      "value": "1"
+    },
+    {
+      "key": "visitorId",
+      "value": "1"
+    },
+    {
+      "key": "expenseId",
+      "value": "1"
+    },
+    {
+      "key": "complaintId",
+      "value": "1"
+    },
+    {
+      "key": "noticeId",
+      "value": "1"
+    },
+    {
+      "key": "billId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Amenities",
+      "item": [
+        {
+          "name": "Create amenity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Community Gym\",\n  \"description\": \"Fitness room for residents\",\n  \"location\": \"Ground floor\",\n  \"openingTime\": \"06:00:00\",\n  \"closingTime\": \"22:00:00\",\n  \"capacity\": 20,\n  \"bookingRequired\": true,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amenities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "amenities"
+              ]
+            },
+            "description": "Creates the amenity and saves it in the configured MySQL database. The response includes its generated id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Amenity created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('amenityId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List amenities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/amenities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "amenities"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get amenity by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/amenities/{{amenityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "amenities",
+                "{{amenityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update amenity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Community Gym\",\n  \"description\": \"Updated fitness room for residents\",\n  \"location\": \"Ground floor\",\n  \"openingTime\": \"06:00:00\",\n  \"closingTime\": \"22:00:00\",\n  \"capacity\": 25,\n  \"bookingRequired\": true,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/amenities/{{amenityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "amenities",
+                "{{amenityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete amenity",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/amenities/{{amenityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "amenities",
+                "{{amenityId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flats",
+      "item": [
+        {
+          "name": "Create flat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flatNumber\": \"A-101\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/flats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "flats"
+              ]
+            },
+            "description": "Creates a flat in the configured database. The test script stores the returned ID for other requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Flat created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('flatId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List flats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/flats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "flats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get flat by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/flats/{{flatId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "flats",
+                "{{flatId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update flat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flatNumber\": \"A-101\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/flats/{{flatId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "flats",
+                "{{flatId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete flat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/flats/{{flatId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "flats",
+                "{{flatId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Residents",
+      "item": [
+        {
+          "name": "Create resident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Asha Kumar\",\n  \"email\": \"asha.kumar@example.com\",\n  \"phone\": \"9876543210\",\n  \"flatId\": {{flatId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/residents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "residents"
+              ]
+            },
+            "description": "Create a flat first, then create its resident using the returned flatId."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Resident created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('residentId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List residents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/residents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "residents"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get resident by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/residents/{{residentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "residents",
+                "{{residentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update resident",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Asha Kumar\",\n  \"email\": \"asha.kumar@example.com\",\n  \"phone\": \"9876543210\",\n  \"flatId\": {{flatId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/residents/{{residentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "residents",
+                "{{residentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete resident",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/residents/{{residentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "residents",
+                "{{residentId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"residentId\": {{residentId}},\n  \"amenityId\": {{amenityId}},\n  \"bookingDate\": \"2027-01-15\",\n  \"startTime\": \"10:00:00\",\n  \"endTime\": \"11:00:00\",\n  \"status\": \"PENDING\",\n  \"remarks\": \"Morning booking\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings"
+              ]
+            },
+            "description": "Create the amenity and resident first, then set their IDs in collection variables. Booking times must fit amenity hours and not overlap another non-cancelled booking."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Booking created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('bookingId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get booking by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings",
+                "{{bookingId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update booking",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"residentId\": {{residentId}},\n  \"amenityId\": {{amenityId}},\n  \"bookingDate\": \"2027-01-15\",\n  \"startTime\": \"11:00:00\",\n  \"endTime\": \"12:00:00\",\n  \"status\": \"CONFIRMED\",\n  \"remarks\": \"Updated booking\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings",
+                "{{bookingId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings",
+                "{{bookingId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visitors",
+      "item": [
+        {
+          "name": "Create visitor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorName\": \"Ravi Kumar\",\n  \"phoneNumber\": \"+919876543210\",\n  \"purpose\": \"Family visit\",\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"visitDate\": \"2027-01-15\",\n  \"checkInTime\": null,\n  \"checkOutTime\": null,\n  \"status\": \"EXPECTED\",\n  \"remarks\": \"Expected in the morning\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/visitors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "visitors"
+              ]
+            },
+            "description": "Create a flat and resident first, then set their IDs in the collection variables."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Visitor created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('visitorId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List visitors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/visitors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "visitors"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get visitor by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/visitors/{{visitorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "visitors",
+                "{{visitorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update visitor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorName\": \"Ravi Kumar\",\n  \"phoneNumber\": \"+919876543210\",\n  \"purpose\": \"Family visit\",\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"visitDate\": \"2027-01-15\",\n  \"checkInTime\": \"10:00:00\",\n  \"checkOutTime\": null,\n  \"status\": \"CHECKED_IN\",\n  \"remarks\": \"Checked in\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/visitors/{{visitorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "visitors",
+                "{{visitorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete visitor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/visitors/{{visitorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "visitors",
+                "{{visitorId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "Create expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Elevator maintenance\",\n  \"description\": \"Quarterly elevator service\",\n  \"category\": \"MAINTENANCE\",\n  \"amount\": 250.00,\n  \"expenseDate\": \"2026-12-10\",\n  \"paymentMethod\": \"BANK_TRANSFER\",\n  \"paidTo\": \"ABC Elevator Services\",\n  \"status\": \"PENDING\",\n  \"remarks\": \"Invoice INV-1001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses"
+              ]
+            },
+            "description": "Expense date must not be in the future. Categories: MAINTENANCE, UTILITIES, CLEANING, SECURITY, REPAIRS, INSURANCE, LANDSCAPING, OTHER. Payment methods: CASH, BANK_TRANSFER, CARD, CHEQUE, ONLINE, OTHER."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expense created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('expenseId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List expenses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get expense by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Elevator maintenance\",\n  \"description\": \"Quarterly elevator service\",\n  \"category\": \"MAINTENANCE\",\n  \"amount\": 250.00,\n  \"expenseDate\": \"2026-12-10\",\n  \"paymentMethod\": \"BANK_TRANSFER\",\n  \"paidTo\": \"ABC Elevator Services\",\n  \"status\": \"PAID\",\n  \"remarks\": \"Invoice INV-1001 paid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete expense",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Create complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Water leakage in bathroom\",\n  \"description\": \"Water is leaking from the bathroom ceiling.\",\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"category\": \"PLUMBING\",\n  \"priority\": \"HIGH\",\n  \"status\": \"OPEN\",\n  \"createdDate\": \"2026-12-14\",\n  \"resolvedDate\": null,\n  \"remarks\": \"Please inspect as soon as possible.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/complaints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "complaints"
+              ]
+            },
+            "description": "Categories: MAINTENANCE, NOISE, SECURITY, CLEANLINESS, PLUMBING, ELECTRICAL, OTHER. Priorities: LOW, MEDIUM, HIGH, URGENT. Statuses: OPEN, IN_PROGRESS, RESOLVED, CLOSED."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Complaint created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('complaintId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List complaints",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/complaints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "complaints"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get complaint by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/complaints/{{complaintId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "complaints",
+                "{{complaintId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update complaint",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Water leakage in bathroom\",\n  \"description\": \"Water is leaking from the bathroom ceiling.\",\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"category\": \"PLUMBING\",\n  \"priority\": \"HIGH\",\n  \"status\": \"IN_PROGRESS\",\n  \"createdDate\": \"2026-12-14\",\n  \"resolvedDate\": null,\n  \"remarks\": \"Maintenance team assigned.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/complaints/{{complaintId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "complaints",
+                "{{complaintId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete complaint",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/complaints/{{complaintId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "complaints",
+                "{{complaintId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notices",
+      "item": [
+        {
+          "name": "Create notice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Water supply maintenance\",\n  \"description\": \"Water supply will be interrupted from 10 AM to 12 PM for maintenance.\",\n  \"noticeType\": \"MAINTENANCE\",\n  \"publishDate\": \"2026-12-14\",\n  \"expiryDate\": \"2026-12-20\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices"
+              ]
+            },
+            "description": "Notice types: GENERAL, EVENT, MAINTENANCE, EMERGENCY, MEETING."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Notice created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('noticeId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List notices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List active notices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notices/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices",
+                "active"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get notice by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notices/{{noticeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices",
+                "{{noticeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update notice",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Water supply maintenance\",\n  \"description\": \"Maintenance is complete. Thank you for your patience.\",\n  \"noticeType\": \"MAINTENANCE\",\n  \"publishDate\": \"2026-12-14\",\n  \"expiryDate\": \"2026-12-20\",\n  \"active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notices/{{noticeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices",
+                "{{noticeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete notice",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notices/{{noticeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notices",
+                "{{noticeId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "Create bill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"billType\": \"MAINTENANCE\",\n  \"billingMonth\": 12,\n  \"billingYear\": 2026,\n  \"amount\": 1500,\n  \"dueDate\": \"2026-12-31\",\n  \"paymentDate\": null,\n  \"paymentStatus\": \"PENDING\",\n  \"paymentMethod\": null,\n  \"remarks\": \"Monthly maintenance charge\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/billing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing"
+              ]
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Bill created', function () {",
+                    "    pm.response.to.have.status(201);",
+                    "});",
+                    "if (pm.response.code === 201) {",
+                    "    pm.collectionVariables.set('billId', pm.response.json().data.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Bill types: MAINTENANCE, WATER, ELECTRICITY, PARKING, PENALTY, OTHER. Payment statuses: PENDING, PAID, OVERDUE. Payment methods: CASH, BANK_TRANSFER, CARD, CHEQUE, ONLINE, OTHER."
+        },
+        {
+          "name": "List bills",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get bill by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing/{{billId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "{{billId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List bills by resident",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing/resident/{{residentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "resident",
+                "{{residentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List bills by flat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing/flat/{{flatId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "flat",
+                "{{flatId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List pending bills",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing/pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "pending"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update bill",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"residentId\": {{residentId}},\n  \"flatId\": {{flatId}},\n  \"billType\": \"MAINTENANCE\",\n  \"billingMonth\": 12,\n  \"billingYear\": 2026,\n  \"amount\": 1500,\n  \"dueDate\": \"2026-12-31\",\n  \"paymentDate\": \"2026-12-14\",\n  \"paymentStatus\": \"PAID\",\n  \"paymentMethod\": \"BANK_TRANSFER\",\n  \"remarks\": \"Monthly maintenance charge\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/billing/{{billId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "{{billId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete bill",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/billing/{{billId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billing",
+                "{{billId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
