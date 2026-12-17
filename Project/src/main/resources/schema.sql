@@ -1,4 +1,3 @@
--- Amenity table - stores shared facilities and their operating requirements.
 CREATE TABLE IF NOT EXISTS amenities (
     id BIGINT NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -24,7 +23,6 @@ CREATE TABLE IF NOT EXISTS flats (
     CONSTRAINT uk_flats_flat_number UNIQUE (flat_number)
 );
 
--- CONCEPT: Resident table - stores residents and links each resident to an apartment unit.
 CREATE TABLE IF NOT EXISTS residents (
     id BIGINT NOT NULL AUTO_INCREMENT,
     full_name VARCHAR(150) NOT NULL,
@@ -38,7 +36,6 @@ CREATE TABLE IF NOT EXISTS residents (
     CONSTRAINT fk_residents_flat FOREIGN KEY (flat_id) REFERENCES flats (id)
 );
 
--- Amenity bookings reference a resident and an amenity and reserve a time interval.
 CREATE TABLE IF NOT EXISTS amenity_bookings (
     id BIGINT NOT NULL AUTO_INCREMENT,
     resident_id BIGINT NOT NULL,
@@ -56,7 +53,6 @@ CREATE TABLE IF NOT EXISTS amenity_bookings (
     INDEX idx_bookings_amenity_date_status (amenity_id, booking_date, status)
 );
 
--- Visitor records identify the resident being visited and the associated apartment.
 CREATE TABLE IF NOT EXISTS visitors (
     id BIGINT NOT NULL AUTO_INCREMENT,
     visitor_name VARCHAR(150) NOT NULL,
@@ -77,7 +73,6 @@ CREATE TABLE IF NOT EXISTS visitors (
     INDEX idx_visitors_visit_date_status (visit_date, status)
 );
 
--- Society expenses record categorized costs and their payment state.
 CREATE TABLE IF NOT EXISTS expenses (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -95,7 +90,6 @@ CREATE TABLE IF NOT EXISTS expenses (
     CONSTRAINT uk_expenses_title_amount_date UNIQUE (title, amount, expense_date)
 );
 
--- Complaint records associate resident reports with the affected apartment unit.
 CREATE TABLE IF NOT EXISTS complaints (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -117,7 +111,6 @@ CREATE TABLE IF NOT EXISTS complaints (
     INDEX idx_complaints_flat_status (flat_id, status)
 );
 
--- Notices communicate dated updates to residents.
 CREATE TABLE IF NOT EXISTS notices (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -132,7 +125,6 @@ CREATE TABLE IF NOT EXISTS notices (
     INDEX idx_notices_active_publish_expiry (active, publish_date, expiry_date)
 );
 
--- Bills associate monthly charges and payments with residents and flats.
 CREATE TABLE IF NOT EXISTS bills (
     id BIGINT NOT NULL AUTO_INCREMENT,
     bill_number VARCHAR(45) NOT NULL,

@@ -1,4 +1,3 @@
--- Run once in MySQL Workbench to create the notices table in an existing database.
 USE apartment_society;
 
 CREATE TABLE IF NOT EXISTS notices (

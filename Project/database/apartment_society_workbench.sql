@@ -1,11 +1,9 @@
--- Run this file in MySQL Workbench to create and inspect the project database.
 CREATE DATABASE IF NOT EXISTS apartment_society
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE apartment_society;
 
--- Amenity table used by the implemented amenity REST API.
 CREATE TABLE IF NOT EXISTS amenities (
     id BIGINT NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -22,7 +20,6 @@ CREATE TABLE IF NOT EXISTS amenities (
     CONSTRAINT uk_amenities_name UNIQUE (name)
 );
 
--- Apartment unit table.
 CREATE TABLE IF NOT EXISTS flats (
     id BIGINT NOT NULL AUTO_INCREMENT,
     flat_number VARCHAR(30) NOT NULL,
@@ -32,7 +29,6 @@ CREATE TABLE IF NOT EXISTS flats (
     CONSTRAINT uk_flats_flat_number UNIQUE (flat_number)
 );
 
--- Residents belong to an apartment unit.
 CREATE TABLE IF NOT EXISTS residents (
     id BIGINT NOT NULL AUTO_INCREMENT,
     full_name VARCHAR(150) NOT NULL,
@@ -46,7 +42,6 @@ CREATE TABLE IF NOT EXISTS residents (
     CONSTRAINT fk_residents_flat FOREIGN KEY (flat_id) REFERENCES flats (id)
 );
 
--- Amenity bookings reserve a time interval for one resident.
 CREATE TABLE IF NOT EXISTS amenity_bookings (
     id BIGINT NOT NULL AUTO_INCREMENT,
     resident_id BIGINT NOT NULL,
@@ -64,7 +59,6 @@ CREATE TABLE IF NOT EXISTS amenity_bookings (
     INDEX idx_bookings_amenity_date_status (amenity_id, booking_date, status)
 );
 
--- Visitor records link a visitor to the resident and flat they are visiting.
 CREATE TABLE IF NOT EXISTS visitors (
     id BIGINT NOT NULL AUTO_INCREMENT,
     visitor_name VARCHAR(150) NOT NULL,
@@ -85,7 +79,6 @@ CREATE TABLE IF NOT EXISTS visitors (
     INDEX idx_visitors_visit_date_status (visit_date, status)
 );
 
--- Society expenses record categorized costs and their payment state.
 CREATE TABLE IF NOT EXISTS expenses (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -103,7 +96,6 @@ CREATE TABLE IF NOT EXISTS expenses (
     CONSTRAINT uk_expenses_title_amount_date UNIQUE (title, amount, expense_date)
 );
 
--- Complaint records associate resident reports with the affected apartment unit.
 CREATE TABLE IF NOT EXISTS complaints (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -125,7 +117,6 @@ CREATE TABLE IF NOT EXISTS complaints (
     INDEX idx_complaints_flat_status (flat_id, status)
 );
 
--- Notices communicate dated updates to residents.
 CREATE TABLE IF NOT EXISTS notices (
     id BIGINT NOT NULL AUTO_INCREMENT,
     title VARCHAR(150) NOT NULL,
@@ -140,7 +131,6 @@ CREATE TABLE IF NOT EXISTS notices (
     INDEX idx_notices_active_publish_expiry (active, publish_date, expiry_date)
 );
 
--- Bills associate monthly charges and payments with residents and flats.
 CREATE TABLE IF NOT EXISTS bills (
     id BIGINT NOT NULL AUTO_INCREMENT,
     bill_number VARCHAR(45) NOT NULL,
@@ -167,7 +157,6 @@ CREATE TABLE IF NOT EXISTS bills (
     INDEX idx_bills_status_due_date (payment_status, due_date)
 );
 
--- Add one example amenity if it is not already present.
 INSERT INTO amenities (
     name, description, location, opening_time, closing_time, capacity, booking_required, is_active
 )
@@ -178,7 +167,6 @@ WHERE NOT EXISTS (
     WHERE name = 'Community Gym'
 );
 
--- Display the created tables and example row.
 SHOW TABLES;
 SELECT id, name, description, location, opening_time, closing_time, capacity,
        booking_required, is_active, created_at, updated_at
