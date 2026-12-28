@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Run from the Books API root folder:  SONAR_TOKEN=xxxx bash sonar/scan.sh
+
 set -euo pipefail
-export MSYS_NO_PATHCONV=1   # stops Git Bash on Windows rewriting volume paths
+export MSYS_NO_PATHCONV=1   
 : "${SONAR_TOKEN:?Set SONAR_TOKEN first}"
 export SONAR_TOKEN
 KEY=books-api
