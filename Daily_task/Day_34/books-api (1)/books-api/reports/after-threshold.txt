@@ -1,0 +1,8 @@
+Buildfile: /tmp/check.xml
+
+check:
+ [j:report] Loading execution data file /tmp/bk/j.exec
+ [j:report] Writing bundle 'Books API' with 3 classes
+
+BUILD SUCCESSFUL
+Total time: 0 seconds

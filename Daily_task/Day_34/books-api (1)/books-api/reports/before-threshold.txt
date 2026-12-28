@@ -1,0 +1,12 @@
+Buildfile: /tmp/check.xml
+
+check:
+ [j:report] Loading execution data file /tmp/bk/j.exec
+ [j:report] Writing bundle 'Books API' with 3 classes
+ [j:report] Rule violated for bundle Books API: lines covered ratio is 0.14, but expected minimum is 0.70
+ [j:report] Rule violated for bundle Books API: branches covered ratio is 0.07, but expected minimum is 0.70
+
+BUILD FAILED
+/tmp/check.xml:4: Coverage check failed due to violated rules.
+
+Total time: 1 second
