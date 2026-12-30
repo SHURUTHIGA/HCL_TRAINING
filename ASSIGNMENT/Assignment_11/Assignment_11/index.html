@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Profile | Your Name</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Main">
+        <a class="brand" href="#top">Student Profile</a>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+      </nav>
+      <div id="top" class="intro">
+        <h1>Your Name</h1>
+        <p>B.E. Computer Science and Engineering student, Your College</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <section id="about" class="panel" aria-labelledby="about-h">
+          <h2 id="about-h">About me</h2>
+          <p>I am learning web development and enjoy building pages that are clear and easy to use on any device.</p>
+        </section>
+        <section id="education" class="panel" aria-labelledby="edu-h">
+          <h2 id="edu-h">Education</h2>
+          <article>
+            <h3>B.E. Computer Science and Engineering</h3>
+            <p>Your College, 2024 to 2028</p>
+          </article>
+          <article>
+            <h3>Higher Secondary Certificate</h3>
+            <p>Your School, completed 2024</p>
+          </article>
+        </section>
+        <section id="skills" class="panel" aria-labelledby="skills-h">
+          <h2 id="skills-h">Skills</h2>
+          <ul class="skills">
+            <li>HTML5</li><li>CSS3</li><li>Bootstrap 5</li><li>JavaScript</li><li>Git</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="col-lg-5">
+        <section id="register" class="panel" aria-labelledby="reg-h">
+          <h2 id="reg-h">Registration form</h2>
+          <p id="req">All fields are required unless marked optional.</p>
+          <form action="#" method="dialog" aria-describedby="req">
+            <label class="form-label" for="fullname">Full name</label>
+            <input class="form-control" type="text" id="fullname" name="fullname" autocomplete="name" required>
+
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+
+            <label class="form-label" for="phone">Mobile number (10 digits)</label>
+            <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel-national" pattern="[0-9]{10}" required>
+
+            <label class="form-label" for="dob">Date of birth</label>
+            <input class="form-control" type="date" id="dob" name="dob" autocomplete="bday" required>
+
+            <label class="form-label" for="dept">Department</label>
+            <select class="form-select" id="dept" name="dept" required>
+              <option value="">Choose a department</option>
+              <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option>
+            </select>
+
+            <fieldset>
+              <legend>Year of study</legend>
+              <label><input type="radio" name="year" value="1" required> 1st</label>
+              <label><input type="radio" name="year" value="2"> 2nd</label>
+              <label><input type="radio" name="year" value="3"> 3rd</label>
+              <label><input type="radio" name="year" value="4"> 4th</label>
+            </fieldset>
+
+            <label class="form-label" for="password">Password (at least 8 characters)</label>
+            <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+
+            <label class="form-label" for="about-you">About you (optional)</label>
+            <textarea class="form-control" id="about-you" name="about-you" rows="3"></textarea>
+
+            <label class="terms"><input type="checkbox" name="confirm" required> I confirm these details are correct</label>
+            <button type="submit">Register</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2026 Your Name</p></footer>
+</body>
+</html>
